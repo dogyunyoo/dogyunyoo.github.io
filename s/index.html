@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sky Toss score card</title>
+<style>
+  @font-face { font-family: "Cinzel"; font-weight: 700; src: url("fonts/Cinzel-Bold.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Barlow"; font-weight: 400; src: url("fonts/Barlow-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-display: swap; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, #10282b 0%, #175f57 60%, #2ba08b 100%);
+    color: #fdfaf0; font-family: Barlow, Arial, sans-serif; font-size: 18px;
+  }
+  #skycard-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+  #skycard-canvas {
+    width: min(94vw, calc((100vh - 150px) * 9 / 16)); height: auto;
+    border-radius: 18px; box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+  }
+  .row { display: flex; gap: 12px; width: min(94vw, 460px); }
+  button {
+    flex: 1; min-height: 56px; border-radius: 14px; border: 2px solid #d6a84a; cursor: pointer;
+    font: 700 22px "Barlow Condensed", "Arial Narrow", Arial, sans-serif; letter-spacing: .12em;
+  }
+  button:disabled { opacity: .5; cursor: default; }
+  #skycard-share { background: #1f8a78; color: #fdfaf0; border-color: #1f8a78; }
+  #skycard-save { background: transparent; color: #ffe3a0; }
+  #skycard-status { min-height: 1.4em; margin: 0; text-align: center; font-size: 16px; color: #fdfaf0; opacity: .9; }
+  #skycard-missing { max-width: 420px; text-align: center; padding: 28px 24px; border-radius: 24px; background: rgba(240, 248, 250, .93); color: #10282b; }
+  #skycard-missing h1 { margin: 0 0 10px; font: 700 40px "Barlow Condensed", "Arial Narrow", Arial, sans-serif; letter-spacing: .08em; color: #1f8a78; }
+  #skycard-missing p { margin: 0; font-size: 18px; line-height: 1.4; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main id="skycard-stage">
+  <canvas id="skycard-canvas" width="1080" height="1920" aria-label="Your Sky Toss score card"></canvas>
+  <div class="row">
+    <button id="skycard-share" type="button" disabled>SHARE</button>
+    <button id="skycard-save" type="button" disabled>SAVE</button>
+  </div>
+  <p id="skycard-status" role="status"></p>
+</main>
+<section id="skycard-missing" hidden>
+  <h1>No score found</h1>
+  <p>Scan the QR code on the Sky Toss results screen at the Cloud9 booth to get your score card.</p>
+</section>
+<script src="card.js"></script>
+</body>
+</html>

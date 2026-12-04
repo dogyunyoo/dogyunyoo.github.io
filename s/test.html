@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sky Toss card tests (running)</title>
+<style>body{font:14px/1.5 Consolas,monospace;background:#10282b;color:#fdfaf0;padding:16px}.fail{color:#ff8a80}.pass{color:#7fe0c8}</style>
+</head>
+<body>
+<h1>Sky Toss card tests</h1>
+<p>Serve this folder over http (for example <code>python -m http.server</code> inside <code>web/card</code>) and open this page.
+The same tests run in Node with <code>node web/card/card.test.mjs</code>.</p>
+<pre id="out">running...</pre>
+<script src="card.js"></script>
+<script type="module">
+  import { runTests } from './card.test.mjs';
+  const out = document.getElementById('out');
+  try {
+    const vectors = await (await fetch('vectors.json')).json();
+    const results = await runTests(window.SkyCard, vectors, () => document.createElement('canvas'));
+    const failed = results.filter((r) => !r.ok).length;
+    out.innerHTML = '';
+    for (const r of results) {
+      const line = document.createElement('div');
+      line.className = r.ok ? 'pass' : 'fail';
+      line.textContent = (r.ok ? 'PASS ' : 'FAIL ') + r.name + (r.ok ? '' : ' -- ' + r.error);
+      out.appendChild(line);
+    }
+    const summary = document.createElement('div');
+    summary.id = 'summary';
+    summary.textContent = `${results.length - failed}/${results.length} passed`;
+    out.appendChild(summary);
+    document.title = failed ? 'Sky Toss card tests FAIL' : 'Sky Toss card tests PASS';
+  } catch (e) {
+    out.textContent = 'ERROR ' + e;
+    document.title = 'Sky Toss card tests ERROR';
+  }
+</script>
+</body>
+</html>
