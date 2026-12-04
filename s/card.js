@@ -137,7 +137,7 @@
     try {
       await Promise.all([
         document.fonts.load(TITLE(100), 'SKY TOSS'), document.fonts.load(BOLD(100), '0123456789'),
-        document.fonts.load(SEMI(100), 'BEAT C9'), document.fonts.load(BODY(100), 'Play at the Cloud9 booth'),
+        document.fonts.load(SEMI(100), 'BEAT'), document.fonts.load(BODY(100), 'Play at the Cloud9 booth'),
       ]);
     } catch (e) { /* the fallback fonts still draw a readable card */ }
   }
@@ -257,7 +257,7 @@
     var more = card.more + (card.pros.length - pros.length);
     var y = 1300;
     for (var i = 0; i < pros.length; i++, y += 66)
-      centred(ctx, 'BEAT C9 ' + pros[i].toUpperCase(), 540, y, SEMI, 54, 34, 820, INK, 6);
+      centred(ctx, 'BEAT ' + pros[i], 540, y, SEMI, 54, 34, 820, INK, 6);
     if (more > 0) centred(ctx, '+' + more + (more === 1 ? ' MORE PRO' : ' MORE PROS'), 540, y, BOLD, 54, 34, 820, GOLD_DEEP, 6);
 
     if (!verified) centred(ctx, 'UNVERIFIED', 540, 1735, SEMI, 30, 24, 500, 'rgba(255,227,160,0.75)', 8);
