@@ -13,6 +13,9 @@
   var TIERS = ['IRON', 'BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'DIAMOND', 'CLOUD9'];
   var BASE32 = 'abcdefghijklmnopqrstuvwxyz234567';
   var WIDTH = 1080, HEIGHT = 1920, MAX_BEAT_LINES = 5;
+  // The white card and the pros section: a headline from this many pros (listed + m), or one line for none.
+  var CARD_TOP = 390, CARD_HEIGHT = 1290, HEADLINE_PROS = 3;
+  var NO_PROS_LINE = 'Challenge a pro at the booth next time!';
 
   // ------------------------------------------------------------------ parsing
 
@@ -224,21 +227,48 @@
     ctx.shadowBlur = 40;
     ctx.shadowOffsetY = 12;
     ctx.fillStyle = 'rgba(240,248,250,0.93)';
-    roundRect(ctx, 80, 390, 920, 1290, 48);
+    roundRect(ctx, 80, CARD_TOP, 920, CARD_HEIGHT, 48);
     ctx.fill();
     ctx.restore();
     ctx.strokeStyle = 'rgba(255,255,255,0.55)';
     ctx.lineWidth = 3;
-    roundRect(ctx, 80, 390, 920, 1290, 48);
+    roundRect(ctx, 80, CARD_TOP, 920, CARD_HEIGHT, 48);
     ctx.stroke();
 
-    centred(ctx, 'PLAYER', 540, 490, SEMI, 40, 28, 700, JADE, 12);
-    centred(ctx, card.name, 540, 640, BOLD, 150, 60, 800, INK, 0);
-    ctx.fillStyle = GOLD;
-    ctx.fillRect(340, 690, 400, 4);
+    // Pros beaten during the run: at most five lines, the rest are counted.
+    var pros = card.pros.slice(0, MAX_BEAT_LINES);
+    var more = card.more + (card.pros.length - pros.length);
+    var total = pros.length + more;
+    var headline = total >= HEADLINE_PROS;
 
-    centred(ctx, 'SCORE', 540, 790, SEMI, 40, 28, 700, JADE, 12);
-    centred(ctx, Number(card.score).toLocaleString('en-US'), 540, 1010, BOLD, 300, 120, 800, INK, 0);
+    // Lay out the pros section below the tier chip (which ends at 1162), then centre the whole content block
+    // (PLAYER cap height to the last line's descent) in the white card. Text spans ~0.72 em up, ~0.22 em down.
+    var lines = [];
+    var y;
+    if (total === 0) lines.push({ text: NO_PROS_LINE, y: 1262, font: BODY, size: 40, min: 28, color: JADE, spacing: 0 });
+    else {
+      y = 1300;
+      if (headline) {
+        lines.push({ text: 'BEAT ' + total + ' PROS!', y: 1258, font: BOLD, size: 64, min: 40, color: GOLD_DEEP, spacing: 6 });
+        y = 1332;
+      }
+      var step = headline ? 62 : 66;
+      for (var i = 0; i < pros.length; i++, y += step)
+        lines.push({ text: 'BEAT ' + pros[i], y: y, font: SEMI, size: 54, min: 34, color: INK, spacing: 6 });
+      if (more > 0)
+        lines.push({ text: '+' + more + (more === 1 ? ' MORE PRO' : ' MORE PROS'), y: y, font: BOLD, size: 54, min: 34, color: GOLD_DEEP, spacing: 6 });
+    }
+    var last = lines[lines.length - 1];
+    var top = 490 - 0.72 * 40, bottom = last.y + 0.22 * last.size;
+    var shift = Math.round(CARD_TOP + CARD_HEIGHT / 2 - (top + bottom) / 2);
+
+    centred(ctx, 'PLAYER', 540, 490 + shift, SEMI, 40, 28, 700, JADE, 12);
+    centred(ctx, card.name, 540, 640 + shift, BOLD, 150, 60, 800, INK, 0);
+    ctx.fillStyle = GOLD;
+    ctx.fillRect(340, 690 + shift, 400, 4);
+
+    centred(ctx, 'SCORE', 540, 790 + shift, SEMI, 40, 28, 700, JADE, 12);
+    centred(ctx, Number(card.score).toLocaleString('en-US'), 540, 1010 + shift, BOLD, 300, 120, 800, INK, 0);
 
     // Tier chip
     var style = TIER_STYLE[card.tier] || TIER_STYLE[0];
@@ -248,17 +278,14 @@
     var chipWidth = Math.max(360, ctx.measureText(label).width + 120);
     spacing(ctx, 0);
     ctx.fillStyle = style.fill;
-    roundRect(ctx, 540 - chipWidth / 2, 1062, chipWidth, 100, 50);
+    roundRect(ctx, 540 - chipWidth / 2, 1062 + shift, chipWidth, 100, 50);
     ctx.fill();
-    centred(ctx, label, 540, 1132, BOLD, 64, 40, chipWidth - 60, style.darkText ? INK : IVORY, 8);
+    centred(ctx, label, 540, 1132 + shift, BOLD, 64, 40, chipWidth - 60, style.darkText ? INK : IVORY, 8);
 
-    // Pros beaten during the run: at most five lines, the rest are counted.
-    var pros = card.pros.slice(0, MAX_BEAT_LINES);
-    var more = card.more + (card.pros.length - pros.length);
-    var y = 1300;
-    for (var i = 0; i < pros.length; i++, y += 66)
-      centred(ctx, 'BEAT ' + pros[i], 540, y, SEMI, 54, 34, 820, INK, 6);
-    if (more > 0) centred(ctx, '+' + more + (more === 1 ? ' MORE PRO' : ' MORE PROS'), 540, y, BOLD, 54, 34, 820, GOLD_DEEP, 6);
+    for (var j = 0; j < lines.length; j++) {
+      var line = lines[j];
+      centred(ctx, line.text, 540, line.y + shift, line.font, line.size, line.min, 820, line.color, line.spacing);
+    }
 
     if (!verified) centred(ctx, 'UNVERIFIED', 540, 1735, SEMI, 30, 24, 500, 'rgba(255,227,160,0.75)', 8);
     centred(ctx, formatDate(card.date), 540, 1796, SEMI, 46, 30, 700, 'rgba(253,250,240,0.9)', 8);
