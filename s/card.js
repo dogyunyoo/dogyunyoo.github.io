@@ -267,7 +267,7 @@
     ctx.fillStyle = GOLD;
     ctx.fillRect(340, 690 + shift, 400, 4);
 
-    centred(ctx, 'SCORE', 540, 790 + shift, SEMI, 40, 28, 700, JADE, 12);
+    centred(ctx, 'SCORE', 540, 772 + shift, SEMI, 40, 28, 700, JADE, 12);
     centred(ctx, Number(card.score).toLocaleString('en-US'), 540, 1010 + shift, BOLD, 300, 120, 800, INK, 0);
 
     // Tier chip
