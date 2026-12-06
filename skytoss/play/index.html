@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sky Toss</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310282B'/%3E%3Cpath d='M47 7 L33 33' stroke='%23FDFAF0' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M47 7 L42 9 L45 12 Z' fill='%23D6A84A'/%3E%3Cellipse cx='32' cy='45' rx='14' ry='12' fill='%238FD3C2'/%3E%3Crect x='27' y='30' width='10' height='9' fill='%238FD3C2'/%3E%3Crect x='18.5' y='42' width='27' height='3' fill='%23D6A84A'/%3E%3Cellipse cx='32' cy='30' rx='8' ry='2.8' fill='%2310282B' stroke='%23FDFAF0' stroke-width='1.5'/%3E%3C/svg%3E">
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #10282b;
+    }
+
+    #unity-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    #unity-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #10282b;
+      outline: none;
+    }
+
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      gap: 14px;
+      color: #fdfaf0;
+      font: 600 16px system-ui, sans-serif;
+      letter-spacing: .16em;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    #progress-track {
+      width: min(260px, 60vw);
+      height: 3px;
+      overflow: hidden;
+      border-radius: 2px;
+      background: rgba(253, 250, 240, .24);
+    }
+
+    #progress {
+      width: 0;
+      height: 100%;
+      background: #d6a84a;
+      transition: width .12s linear;
+    }
+  </style>
+</head>
+<body>
+  <main id="unity-container">
+    <canvas id="unity-canvas" width="1280" height="720" tabindex="-1" aria-label="Sky Toss game"></canvas>
+    <div id="loading" role="status" aria-live="polite">
+      <div id="loading-message">SKY TOSS</div>
+      <div id="progress-track"><div id="progress"></div></div>
+    </div>
+  </main>
+  <script src="Build/3164a67336ff277f5b6fa435591aa0cd.loader.js"></script>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const loading = document.querySelector("#loading");
+    const loadingMessage = document.querySelector("#loading-message");
+    const progress = document.querySelector("#progress");
+    const buildUrl = "Build";
+    const config = {
+      dataUrl: buildUrl + "/8e5bf07a1d1ca72220cb530de457253e.data.unityweb",
+      frameworkUrl: buildUrl + "/d9480ec330daf7e4c5e961a80d168353.framework.js.unityweb",
+      codeUrl: buildUrl + "/e0e8b42cec5fc54fa27bfaef0eec4f26.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Sky Toss",
+      productName: "Sky Toss",
+      productVersion: "1.0.0",
+      matchWebGLToCanvasSize: true,
+      showBanner: function (message, type) {
+        if (type === "error") console.error(message);
+        else console.warn(message);
+      }
+    };
+
+    createUnityInstance(canvas, config, function (value) {
+      progress.style.width = (100 * value) + "%";
+    }).then(function () {
+      loading.style.display = "none";
+    }).catch(function (message) {
+      loadingMessage.textContent = message;
+      console.error(message);
+    });
+  </script>
+</body>
+</html>
