@@ -1,0 +1,60 @@
+# Third-party notices and asset provenance
+
+Sky Toss's own code and original assets are released under the MIT licence in [`LICENSE`](LICENSE)
+(Copyright (c) 2026 Dogyun Yoo). The items below are either third-party works under their own licences, or
+assets the developer made with an AI tool. Everything listed is in this repository and may be redistributed
+with it under the terms given.
+
+Cloud9 and JetBrains names and marks belong to their owners. They are not covered by the MIT licence or by any
+licence in this repository.
+
+## Third-party code
+
+| Item | Where | Author / source | Licence | Licence text |
+|---|---|---|---|---|
+| QR Code Generator for .NET (`Net.Codecrete.QrCodeGenerator`) v3.2.1, commit `6d9546e`, unmodified | `Assets/Scripts/ThirdParty/QrCodeGenerator/` | Manuel Bleichenbacher, https://github.com/manuelbl/QrCodeGenerator | MIT | `LICENSE` and `NOTICE.md` in that folder |
+
+## Fonts
+
+| Font | Where | Author / source | Licence | Licence text |
+|---|---|---|---|---|
+| Cinzel Bold | `Assets/Resources/Fonts/Cinzel-Bold.ttf`, `web/card/fonts/Cinzel-Bold.ttf`, `web/landing/fonts/Cinzel-Bold.ttf` | The Cinzel Project Authors, https://github.com/NDISCOVER/Cinzel | SIL Open Font License 1.1 | `OFL-Cinzel.txt` next to each copy |
+| Barlow Regular | `Assets/Resources/Fonts/Barlow-Regular.ttf`, `web/card/fonts/Barlow-Regular.ttf`, `web/landing/fonts/Barlow-Regular.ttf` | The Barlow Project Authors, https://github.com/jpt/barlow | SIL Open Font License 1.1 | `OFL-Barlow.txt` next to each copy |
+| Barlow Condensed Bold and SemiBold | `Assets/Resources/Fonts/`, `web/card/fonts/`, `web/landing/fonts/` | The Barlow Project Authors, https://github.com/jpt/barlow | SIL Open Font License 1.1 | `OFL-BarlowCondensed.txt` next to each copy |
+| Liberation Sans (TextMesh Pro default font) | `Assets/TextMesh Pro/Fonts/LiberationSans.ttf` | Red Hat, Inc. (Google Corporation digitized data) | SIL Open Font License 1.1 | `Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt` |
+
+The fonts are bundled unmodified. The game builds its TextMesh Pro font assets from them at runtime.
+
+## Unity
+
+| Item | Where | Source | Licence |
+|---|---|---|---|
+| TextMesh Pro Essential Resources (shaders, settings, default font assets, line-breaking tables) | `Assets/TextMesh Pro/` | Unity Technologies, imported from the `com.unity.ugui` package | Unity Companion License, https://unity.com/legal/licenses/unity-companion-license (for use with the Unity engine) |
+| Unity packages listed in `Packages/manifest.json` (uGUI/TextMesh Pro, Test Framework, Rider integration, built-in modules) | not in this repository | Unity's package registry; Unity downloads them when the project opens | Unity Companion License and Unity's terms |
+| Unity engine and player runtime | not in this repository (only in builds) | Unity Technologies | Unity's terms of service |
+
+## Assets made with AI tools
+
+The developer (Dogyun Yoo) made these with the tools named. Each provider's terms assign the output to the
+developer. They are released under the project's MIT licence to the extent the developer holds rights in them.
+No stock library, music site or other download was used.
+
+| Asset | Where | Tool | Notes |
+|---|---|---|---|
+| Music: Cloud Courtyard, Updraft, Cloud Hop, Rooftop Bounce, Jetline, Blue Hour and their `*Fast` versions | `Assets/Resources/Music/*.ogg` | ChatGPT (OpenAI) | Edited for the game (loops, loudness, 1.25x hurry versions); see `Assets/Resources/Music/CREDITS.txt` |
+| Sound effects: Hurry, CountTick, CountGo | `Assets/Resources/Music/*.ogg` | ChatGPT (OpenAI) | |
+| Sound effects: Beat, Hit, Miss, Fever, Promotion, Rim | `Assets/Resources/*.wav` | ChatGPT (OpenAI) | |
+| Painted sky backdrop (3840×2160) | `Assets/Art/Backdrop/SkyBackdrop.png` | Claude (Anthropic, claude.ai) | |
+| Court stone texture | `Assets/Resources/CourtStone.png` | Codex (OpenAI), generated in the prototype | |
+
+## Original project assets (MIT, in `LICENSE`)
+
+Made for this project, not third-party:
+- all C# code outside `Assets/Scripts/ThirdParty/`, including the editor tools and tests;
+- shaders `Assets/Resources/*.shader` and the material `ArenaBase.mat`;
+- meshes, materials, lighting and cursors built in code at runtime;
+- the app icon `Assets/Art/SkyTossIcon.png`, drawn by `BoothBuild.IconPixels`;
+- the How to Play screenshots `Assets/Resources/Tutorial/*.jpg`, captured from the game by `tools/capture-tutorial.ps1`, and the
+  landing page screenshots `web/landing/img/*.jpg` made from them and from a staged Results frame (invented names);
+- the WebGL template `Assets/WebGLTemplates/SkyToss/`, the score card page `web/card/` and the landing page `web/landing/`
+  (except their fonts), and `tools/`.

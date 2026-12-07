@@ -1,0 +1,95 @@
+/* Sky Toss landing page: the game's Celestial Court look (Cinzel + Barlow, celadon sky, jade and gold). */
+@font-face { font-family: "Cinzel"; font-weight: 700; src: url("fonts/Cinzel-Bold.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url("fonts/Barlow-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-display: swap; }
+
+:root {
+  --ink: #10282b;
+  --ink-soft: #24403f;
+  --jade: #1f8a78;
+  --gold: #d6a84a;
+  --gold-deep: #9a6c12;
+  --light-gold: #ffe3a0;
+  --ivory: #fdfaf0;
+  --glass: rgba(240, 248, 250, .86);
+  --glass-edge: rgba(255, 255, 255, .6);
+  --condensed: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: #e3efe9; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 18px/1.5 Barlow, Arial, sans-serif;
+  /* Sky over the cloud sea: deep celadon above, pale haze at the horizon. Spans the whole page (a fixed
+     background breaks on iOS and in full-page captures). */
+  background: linear-gradient(180deg, #10282b 0px, #1d4f50 260px, #3f8a86 620px, #9cc9c0 1200px, #e3efe9 1800px, #e3efe9 100%);
+}
+
+main { width: min(1080px, 100%); margin: 0 auto; padding: 56px 16px 24px; display: grid; gap: 24px; }
+
+.hero { text-align: center; color: var(--ivory); padding: 24px 0 8px; }
+h1 {
+  margin: 0;
+  font: 700 clamp(48px, 11vw, 104px)/1 Cinzel, Georgia, serif;
+  letter-spacing: .06em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .35);
+}
+.pitch { margin: 16px auto 0; max-width: 34em; font-size: clamp(18px, 2.4vw, 22px); }
+.note { margin: 14px auto 0; max-width: 40em; font-size: 16px; opacity: .9; }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
+.button {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 260px; min-height: 60px; padding: 10px 26px; border-radius: 16px;
+  font: 700 22px/1.1 var(--condensed); letter-spacing: .12em; text-decoration: none;
+}
+.button.primary { background: var(--jade); color: var(--ivory); border: 2px solid var(--jade); box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.button.primary:hover, .button.primary:focus-visible { background: #24a08b; border-color: var(--light-gold); }
+.button.secondary { background: rgba(16, 40, 43, .35); color: var(--light-gold); border: 2px solid var(--gold); }
+a.button.secondary:hover, a.button.secondary:focus-visible { background: rgba(16, 40, 43, .55); }
+.button[aria-disabled="true"] { opacity: .72; cursor: default; }
+.button small { font: 600 15px/1.2 var(--condensed); letter-spacing: .08em; opacity: .9; margin-top: 2px; }
+a:focus-visible { outline: 3px solid var(--light-gold); outline-offset: 3px; }
+
+.panel {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 12px 40px rgba(16, 40, 43, .18);
+}
+h2 { margin: 0 0 16px; font: 700 24px/1.1 var(--condensed); letter-spacing: .14em; color: var(--jade); }
+
+.video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; }
+.video.placeholder {
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #1d4f50, #3f8a86);
+  color: var(--ivory); font: 600 22px var(--condensed); letter-spacing: .1em;
+}
+
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 6px 18px rgba(16, 40, 43, .2); }
+figcaption { margin-top: 8px; font: 600 18px var(--condensed); letter-spacing: .06em; color: var(--ink-soft); }
+
+.how { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; }
+.how li::marker { color: var(--gold-deep); font-weight: 700; }
+.panel .note { margin: 16px 0 0; color: var(--ink-soft); opacity: 1; }
+
+footer { width: min(1080px, 100%); margin: 0 auto; padding: 8px 16px 40px; text-align: center; color: var(--ink); font-size: 16px; }
+footer p { margin: 8px 0; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+.links a { color: var(--ink); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.links span { color: var(--ink-soft); }
+.fine { font-size: 14px; color: var(--ink-soft); }
+
+@media (max-width: 640px) {
+  main { padding-top: 32px; gap: 18px; }
+  .panel { padding: 18px; border-radius: 20px; }
+  .shots { grid-template-columns: 1fr; }
+  .button { width: 100%; min-width: 0; }
+}

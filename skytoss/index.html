@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sky Toss</title>
+<meta name="description" content="A 60-second tuho-inspired toss above the clouds, built for a Cloud9 event booth. Play it in your browser.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>SKY TOSS</h1>
+    <p class="pitch">A 60-second tuho-inspired toss above the clouds, built for a Cloud9 event booth.</p>
+    <div class="actions">
+      <a class="button primary" href="play/">PLAY IN BROWSER</a>
+      <!-- SLOT:DOWNLOAD - when the Windows build is released, replace the span below with:
+           <a class="button secondary" href="https://github.com/OWNER/REPO/releases/latest">DOWNLOAD FOR WINDOWS</a> -->
+      <span class="button secondary" aria-disabled="true">DOWNLOAD FOR WINDOWS <small>Coming soon</small></span>
+      <!-- /SLOT:DOWNLOAD -->
+    </div>
+    <p class="note">Plays in a desktop or phone browser with a mouse or a finger. The first load is about 18 MB.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="video-title">
+    <h2 id="video-title">DEMO VIDEO</h2>
+    <!-- SLOT:VIDEO - when the video is on YouTube, replace the div below with (VIDEO_ID from the video's URL):
+         <iframe class="video" src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Sky Toss demo video"
+                 allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy" allowfullscreen></iframe>
+         Note: the page then loads YouTube's player (a third party) for visitors who open it. -->
+    <div class="video placeholder"><span>Demo video coming soon</span></div>
+    <!-- /SLOT:VIDEO -->
+  </section>
+
+  <section class="panel" aria-labelledby="shots-title">
+    <h2 id="shots-title">SCREENSHOTS</h2>
+    <!-- SLOT:SCREENSHOTS - one <figure> per image; put the files in img/ (1280x720 JPG works well). -->
+    <div class="shots">
+      <figure><img src="img/throw.jpg" alt="A spear in flight toward the pot on the court above the clouds" width="1280" height="720" loading="lazy"><figcaption>Swipe up, let go</figcaption></figure>
+      <figure><img src="img/pivot.jpg" alt="A hit during PIVOT, scoring double points" width="1280" height="720" loading="lazy"><figcaption>PIVOT ×2</figcaption></figure>
+      <figure><img src="img/clutch.jpg" alt="Clutch Time in the last seconds, the pot at 6.0 m" width="1280" height="720" loading="lazy"><figcaption>Clutch Time ×2</figcaption></figure>
+      <figure><img src="img/results.jpg" alt="Results: a Diamond-tier score with NEW RECORD, a beaten pro and the score-card QR" width="1280" height="720" loading="lazy"><figcaption>Results and your score card</figcaption></figure>
+    </div>
+    <!-- /SLOT:SCREENSHOTS -->
+  </section>
+
+  <section class="panel" aria-labelledby="how-title">
+    <h2 id="how-title">HOW TO PLAY</h2>
+    <ol class="how">
+      <li>Press in the bottom part of the screen, swipe up toward the pot and let go.</li>
+      <li>Three hits in a row move the pot back, and farther hits score more: 100 at 4.0 m up to 10,000 at 6.0 m.</li>
+      <li>Every 8 hits start PIVOT: 5 seconds of double points. A hit in the centre of the pot's mouth is a PERFECT: ×1.5.</li>
+      <li>The last 10 seconds are Clutch Time: every hit scores ×2. Bonuses multiply, so PERFECT × PIVOT × CLUTCH is ×6.</li>
+    </ol>
+    <p class="note">A run lasts 60 seconds. Your score goes on the board, and a QR code gives you a score card for your phone.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built with JetBrains Rider, Junie and Claude Code in JetBrains Air.</p>
+  <p class="links">
+    <!-- SLOT:GITHUB - when the repository is public, replace the span below with:
+         <a href="https://github.com/OWNER/REPO">Source on GitHub</a> -->
+    <span aria-disabled="true">Source on GitHub (coming soon)</span>
+    <!-- /SLOT:GITHUB -->
+    <a href="LICENSE.txt">License (MIT)</a>
+    <a href="THIRD_PARTY_NOTICES.txt">Third-party notices</a>
+  </p>
+  <p class="fine">Cloud9 and JetBrains names belong to their owners.</p>
+</footer>
+</body>
+</html>
