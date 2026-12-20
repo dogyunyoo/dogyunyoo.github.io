@@ -21,9 +21,10 @@ licence in this repository.
 | Cinzel Bold | `Assets/Resources/Fonts/Cinzel-Bold.ttf`, `web/card/fonts/Cinzel-Bold.ttf`, `web/landing/fonts/Cinzel-Bold.ttf` | The Cinzel Project Authors, https://github.com/NDISCOVER/Cinzel | SIL Open Font License 1.1 | `OFL-Cinzel.txt` next to each copy |
 | Barlow Regular | `Assets/Resources/Fonts/Barlow-Regular.ttf`, `web/card/fonts/Barlow-Regular.ttf`, `web/landing/fonts/Barlow-Regular.ttf` | The Barlow Project Authors, https://github.com/jpt/barlow | SIL Open Font License 1.1 | `OFL-Barlow.txt` next to each copy |
 | Barlow Condensed Bold and SemiBold | `Assets/Resources/Fonts/`, `web/card/fonts/`, `web/landing/fonts/` | The Barlow Project Authors, https://github.com/jpt/barlow | SIL Open Font License 1.1 | `OFL-BarlowCondensed.txt` next to each copy |
+| Rajdhani Bold | `Assets/Resources/Fonts/Rajdhani-Bold.ttf` | Copyright (c) 2014 Indian Type Foundry; taken from the npm package `@fontsource/rajdhani` 5.3.1, file `files/rajdhani-latin-700-normal.woff` (Fontsource Latin subset: Basic Latin and Latin-1 Supplement, which includes × and ·; also – and …) | SIL Open Font License 1.1 (no Reserved Font Name) | `OFL-Rajdhani.txt` next to it |
 | Liberation Sans (TextMesh Pro default font) | `Assets/TextMesh Pro/Fonts/LiberationSans.ttf` | Red Hat, Inc. (Google Corporation digitized data) | SIL Open Font License 1.1 | `Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt` |
 
-The fonts are bundled unmodified. The game builds its TextMesh Pro font assets from them at runtime.
+The fonts are bundled unmodified, except that Rajdhani Bold is Fontsource's Latin subset converted from WOFF to TTF with fontTools on 2026-12-19 (a container change only; the glyphs are unchanged). The game builds its TextMesh Pro font assets from them at runtime.
 
 ## Unity
 
