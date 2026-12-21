@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050b16">
+  <meta name="description" content="Choose a game: Sky Toss or Slipstream, two quick event-booth challenges.">
+  <title>Pick Your Game</title>
+  <link rel="stylesheet" href="site-root.css">
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <p class="eyebrow">TWO GAMES · ONE MORE RUN</p>
+      <h1>CHOOSE YOUR GAME</h1>
+      <p>Pick a challenge and play right in your browser.</p>
+    </header>
+
+    <section class="game-grid" aria-label="Available games">
+      <article class="game-card" id="sky-toss" aria-labelledby="sky-title">
+        <figure class="artwork sky-art">
+          <img src="/skytoss/img/throw.jpg" alt="Sky Toss gameplay: a throw above the clouds" width="1280" height="720">
+        </figure>
+        <div class="card-copy">
+          <h2 id="sky-title">SKY TOSS</h2>
+          <p class="pitch">A 60-second toss challenge above the clouds.</p>
+          <div class="actions">
+            <a class="button primary" href="/skytoss/play/">PLAY</a>
+            <a class="button secondary" href="/skytoss/">MORE</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="game-card" id="slipstream" aria-labelledby="slipstream-title">
+        <figure class="artwork slipstream-art">
+          <img src="/slipstream/img/screenshot-flight.jpg" alt="Slipstream flight through deep space" width="1280" height="720">
+        </figure>
+        <div class="card-copy">
+          <h2 id="slipstream-title">SLIPSTREAM</h2>
+          <p class="pitch">A warp-flight challenge through deep space.</p>
+          <div class="actions">
+            <a class="button primary" href="/slipstream/play/">PLAY</a>
+            <a class="button secondary" href="/slipstream/">MORE</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer><p>Choose a flight. See how far you can go.</p></footer>
+  </main>
+</body>
+</html>

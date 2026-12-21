@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050b16">
+  <meta name="description" content="A one-minute warp-flight challenge. Steer through deep space, survive the hazards, and fly farther than everyone else.">
+  <title>Slipstream — Warp Flight</title>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">WARP FLIGHT · EVENT CHALLENGE</p>
+    <h1>SLIPSTREAM</h1>
+    <p class="pitch">Steer through deep space, survive the hazards, and fly farther than everyone else.</p>
+    <div class="actions">
+      <a class="button primary" href="play/">PLAY IN BROWSER</a>
+      <!-- SLOT:DOWNLOAD - the latest Windows release; keep this link in step with landing.test.mjs. -->
+      <a class="button secondary" href="https://github.com/dogyunyoo/Slipstream-Unity/releases/latest">DOWNLOAD FOR WINDOWS</a>
+      <!-- /SLOT:DOWNLOAD -->
+    </div>
+    <p class="controls-note">Mouse to steer · Click or Space to boost when your solar bar is full</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="video-title" hidden>
+      <h2 id="video-title">DEMO VIDEO</h2>
+      <!-- SLOT:VIDEO - add the supplied local poster and YouTube link only when both are provided. -->
+      <div class="video-slot" aria-hidden="true"></div>
+      <!-- /SLOT:VIDEO -->
+    </section>
+
+    <section class="panel" aria-labelledby="screenshots-title">
+      <h2 id="screenshots-title">SCREENSHOTS</h2>
+      <!-- SLOT:SCREENSHOTS - supply these final 1280x720 JPG names before publishing. -->
+      <div class="shots">
+        <figure>
+          <img src="img/screenshot-flight.jpg" alt="The ship flies past a black hole with a blue core ahead" width="1280" height="720" loading="lazy">
+          <figcaption>FIND YOUR LINE</figcaption>
+        </figure>
+        <figure>
+          <img src="img/screenshot-red-alien.jpg" alt="A red alien locks on to the ship before it fires" width="1280" height="720" loading="lazy">
+          <figcaption>DODGE THE LOCK-ON</figcaption>
+        </figure>
+        <figure>
+          <img src="img/screenshot-pro-gate.jpg" alt="Passing a pro: PASSED with a gold edge flash" width="1280" height="720" loading="lazy">
+          <figcaption>CHASE THE PRO GATE</figcaption>
+        </figure>
+        <figure>
+          <img src="img/screenshot-results.jpg" alt="Results with the TOP PILOTS board and the score-card QR" width="1280" height="720" loading="lazy">
+          <figcaption>FLY FARTHER</figcaption>
+        </figure>
+      </div>
+      <!-- /SLOT:SCREENSHOTS -->
+    </section>
+
+    <section class="panel" aria-labelledby="how-title">
+      <h2 id="how-title">HOW TO PLAY</h2>
+      <ul class="how">
+        <li><strong>Steer</strong> with the mouse and collect <strong>blue cores</strong> to refill your drive.</li>
+        <li><strong>Run dry</strong> and you go adrift: steering stops, and the next black hole pulls you in faster and faster. Catch a core on the way to break free.</li>
+        <li><strong>Skim a star</strong> to charge solar boost. Closer passes and hotter stars charge faster, but touching a star is fatal.</li>
+        <li><strong>Boost</strong> with Click or Space when the solar bar is full. For 2.5 seconds it smashes rocks and comets, and your drive does not drain.</li>
+        <li><strong class="pro">Pass the gold pro gates</strong> to count a pro. Results show how many pros you passed and whether you beat the pre-run PRO TO BEAT.</li>
+        <li><strong>Watch the aliens:</strong> blue warps skip up to 80 LY; red attackers track, lock on, then fire. Dodge their warning, since a laser hit costs one hull point.</li>
+        <li><strong>Survive the course:</strong> black holes pull harder up close, stars and planets are fatal, and the third rock or comet hit ends the flight.</li>
+      </ul>
+      <p class="note">Distance is measured in light-years (10 flight units = 1 LY). Ties rank the shorter flight time first.</p>
+    </section>
+
+    <section class="panel booth" aria-labelledby="booth-title">
+      <h2 id="booth-title">BUILT FOR THE BOOTH</h2>
+      <ul class="booth-features">
+        <li><strong>Live TOP PILOTS leaderboard</strong> shows visitors who is leading.</li>
+        <li>A <strong>staff-managed pro roster</strong> sets the <strong class="pro">PRO TO BEAT</strong> target; pass <strong class="pro">gold pro gates</strong> to count a pro.</li>
+        <li>A <strong>QR score card</strong> lets visitors open a saved result on their phone.</li>
+        <li><strong>Attract mode</strong> starts a demo flight when the booth is idle.</li>
+        <li><strong>Offline-first records</strong> stay on the Windows booth PC or in the WebGL browser between reloads.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <!-- SLOT:GITHUB - the public source repository; keep this link in step with landing.test.mjs. -->
+    <p><a href="https://github.com/dogyunyoo/Slipstream-Unity">Source on GitHub</a></p>
+    <!-- /SLOT:GITHUB -->
+    <p class="links"><a href="LICENSE.txt">MIT License</a><a href="THIRD_PARTY_NOTICES.txt">Third-party notices</a></p>
+    <p class="fine">Built with JetBrains Rider and JetBrains Air.</p>
+  </footer>
+</body>
+</html>
