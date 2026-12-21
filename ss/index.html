@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050b16">
+  <meta name="description" content="A Slipstream flight result card.">
+  <title>Slipstream Flight Card</title>
+  <style>
+    @font-face {
+      font-family: "Orbitron";
+      src: url("./Orbitron-ExtraBold.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Rajdhani";
+      src: url("./Rajdhani-SemiBold.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Rajdhani";
+      src: url("./Rajdhani-Bold.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: dark;
+      font-family: "Rajdhani", "Arial Narrow", Arial, sans-serif;
+      background: #050b16;
+      color: #e7fbff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px 16px 28px;
+      display: flex;
+      justify-content: center;
+      background: radial-gradient(ellipse at 50% 0, #12263c 0, #080f1c 42%, #050810 100%);
+    }
+
+    main {
+      width: min(100%, 470px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    canvas {
+      display: block;
+      width: min(100%, 430px, calc((100vh - 150px) * 0.5625));
+      max-height: calc(100vh - 150px);
+      height: auto;
+      aspect-ratio: 9 / 16;
+      border: 1px solid rgba(104, 232, 255, 0.42);
+      border-radius: 12px;
+      box-shadow: 0 18px 70px rgba(0, 0, 0, 0.55), 0 0 32px rgba(50, 222, 255, 0.08);
+      background: #07101f;
+    }
+
+    .actions {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+    }
+
+    .controls { width: 100%; }
+
+    button {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 46px;
+      padding: 0 8px;
+      border: 1px solid rgba(109, 232, 255, 0.48);
+      border-radius: 7px;
+      background: #102538;
+      color: #e7fbff;
+      font: 700 16px "Rajdhani", "Arial Narrow", Arial, sans-serif;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) { background: #16374b; }
+    button:focus-visible { outline: 3px solid #67e9ff; outline-offset: 3px; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    #status {
+      min-height: 1.5em;
+      margin: 0;
+      color: #a9c5d2;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    noscript { color: #ffd166; text-align: center; }
+
+    @media (max-height: 520px) {
+      body { padding-top: 8px; }
+      main { width: min(100%, 720px); flex-direction: row; align-items: center; }
+      canvas { width: min(48vw, calc((100vh - 24px) * 0.5625)); max-height: calc(100vh - 24px); }
+      .controls { flex: 1; }
+      .actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="slipstream-card" width="1080" height="1920" role="img" aria-label="Slipstream flight result card"></canvas>
+    <section class="controls" aria-label="Card actions">
+      <div class="actions">
+        <button id="share-card" type="button" disabled>SHARE</button>
+        <button id="save-card" type="button" disabled>SAVE IMAGE</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <noscript>This flight card needs JavaScript to display its result.</noscript>
+    </section>
+  </main>
+  <script src="./slipstream-card.js"></script>
+</body>
+</html>
