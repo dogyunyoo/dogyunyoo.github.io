@@ -23,10 +23,11 @@
   </header>
 
   <main>
-    <section class="panel" aria-labelledby="video-title" hidden>
+    <section class="panel" aria-labelledby="video-title">
       <h2 id="video-title">DEMO VIDEO</h2>
-      <!-- SLOT:VIDEO - add the supplied local poster and YouTube link only when both are provided. -->
-      <div class="video-slot" aria-hidden="true"></div>
+      <!-- SLOT:VIDEO - a local poster (img/video-poster.jpg) linked to the video on YouTube, so the page loads nothing
+           from YouTube; keep the link in step with landing.test.mjs. -->
+      <a class="video poster" href="https://youtu.be/-1kLxF-4rgw"><img src="img/video-poster.jpg" alt="Slipstream demo video on YouTube: the ship boosts through breaking rocks with cyan edges" width="1280" height="720"><span class="play">WATCH ON YOUTUBE</span></a>
       <!-- /SLOT:VIDEO -->
     </section>
 
